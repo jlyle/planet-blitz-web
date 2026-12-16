@@ -414,7 +414,6 @@ function step(dt){
   const o=G;clock+=dt;o.t+=dt;scroll+=dt*(90*spd()+(o.streak>0?o.streak*900:0));
   o.shake=Math.max(0,o.shake-dt);if(o.fade>0){o.fade-=dt;if(o.next&&o.fade<=.45){o.scene=o.next;o.next=null}}o.flash=Math.max(0,o.flash-dt);o.msgT-=dt;
   for(const f of o.fx){f.t+=dt;if(f.vx!==undefined){f.x+=f.vx*dt;f.y+=f.vy*dt}}o.fx=o.fx.filter(f=>f.t<f.d);
-  if(!o.over&&o.sec>FREE){o.lockT=(o.lockT||1.7)-dt;o.inv=1;o.spawn=2;o.form=5;o.holeAt=0;if(o.lockT<=0){o.msgT=0;demoEnd();return}}
   if(o.over){o.over-=dt;if(o.over<=0){finish();return}}
   else if(!(o.warp>0)){
     let mx=pad.x+keys.r-keys.l,my=pad.y+keys.d-keys.u;const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}
@@ -506,22 +505,10 @@ async function goFull(){fsAt=performance.now();if(fsNow())return;
 function leaveFull(){if(!fsNow())return;try{screen.orientation.unlock()}catch(e){}try{const q=(document.exitFullscreen||document.webkitExitFullscreen).call(document);q?.catch?.(()=>{})}catch(e){}}
 for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{size();if(!fsNow()&&mode==='play'){if(performance.now()-fsAt<900&&!fsRetry){fsRetry=1;goFull()}else pause()}});
 
-/* ---------- this web version is a free demo ---------- */
-const FREE=3;      // sectors you can play here
-const STORE='';    // the Google Play address, once the full game is out
-let demoDone=false;
-function demoEnd(){
-  demoDone=true;finish();demoDone=false;
-  const saved=$('pt').textContent==='Game over'?'':$('pp').textContent+' ';
-  $('pt').textContent='Free demo complete!';$('pp').textContent=saved+(STORE?'Every sector and all five planets are in the full game.':'The full game is coming to Google Play, with every sector and all five planets.');
-  if(STORE){$('pq').hidden=false;$('pq').textContent='Get the full game';$('pq').onclick=()=>{location.href=STORE}}
-}
-
 /* ---------- an unfinished run is kept, so closing the game never loses it ---------- */
 const RUN='planet-blitz-run';let run=null;
 try{const o=JSON.parse(localStorage.getItem(RUN)||'null');if(o&&Number.isFinite(o.s)&&o.s>=0&&o.l>0&&o.n>0&&LV[o.lv]&&SH[o.sh])run=o}catch(e){}
-if(run&&run.n>FREE){const o=run;run=null;try{localStorage.removeItem(RUN)}catch(e){}if(o.s>0){top3=best([...top3,{s:o.s,t:o.t||Date.now(),d:o.lv}]);try{localStorage.setItem(KEY,JSON.stringify(top3))}catch(e){}}}
-function keepRun(){if(!G||G.sec>FREE||G.over||G.lives<1||mode!=='play'&&mode!=='paused')return;run={s:G.score,l:G.lives,n:G.sec,c:G.charge,lv:G.lv,sh:G.sh,t:Date.now()};try{localStorage.setItem(RUN,JSON.stringify(run))}catch(e){}}
+function keepRun(){if(!G||G.over||G.lives<1||mode!=='play'&&mode!=='paused')return;run={s:G.score,l:G.lives,n:G.sec,c:G.charge,lv:G.lv,sh:G.sh,t:Date.now()};try{localStorage.setItem(RUN,JSON.stringify(run))}catch(e){}}
 function dropRun(){run=null;try{localStorage.removeItem(RUN)}catch(e){}}
 function drawGo(){$('resume').hidden=!run;$('play').textContent=run?'New game':'Play';if(run)$('resume').querySelector('small').textContent=run.s.toLocaleString()+', sector '+run.n}
 /* Back pauses instead of closing the game */
@@ -536,7 +523,7 @@ function play(o){wake();fsRetry=0;goFull();trap();$('turn').hidden=true;G=null;s
 function panel(t,s,p,a,fa,b,fb,fq){$('pq').hidden=!fq;$('pq').onclick=fq||null;$('pt').textContent=t;$('ps').textContent=s;$('pp').textContent=p;$('pa').textContent=a;$('pb').textContent=b;$('pa').onclick=fa;$('pb').onclick=fb}
 function pause(){if(mode!=='play'||G.over)return;show('paused');keepRun();panel('Paused',G.score.toLocaleString(),`Sector ${G.sec}, ${LV[G.lv].n}`,'Keep flying',()=>{wake();goFull();trap();show('play');last=0},'End this run',finish,toHome)}
 function toHome(){G=null;drawGo();show('home');leaveFull()}
-function finish(){dropRun();$('pq').textContent='Front page';if(demoDone)arp([262,330,392,523,659,784],.09,.07);else arp([523,440,349,262],.14,.07);
+function finish(){dropRun();arp([523,440,349,262],.14,.07);
   const row={s:G.score,t:Date.now(),d:G.lv};let rank=0;if(row.s>0){top3=best([...top3,row]);rank=top3.findIndex(x=>x.t===row.t)+1;keep()}
   show('over');
   panel(rank===1?'New best score!':rank?'Top 3 score!':'Game over',row.s.toLocaleString(),rank?`Saved at number ${rank} on the front page.`:top3[2]?`${(top3[2].s-row.s+1).toLocaleString()} more points would make the top 3.`:'Blast something to get on the board.','Play again',()=>play(),'Front page',toHome);

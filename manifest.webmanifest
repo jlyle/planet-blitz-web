@@ -1,7 +1,7 @@
 {
   "name": "Planet Tantrum",
   "short_name": "Planet Tantrum",
-  "description": "A side-scrolling space shooter. Turn your phone sideways and blast everything. Free demo with three sectors.",
+  "description": "A side-scrolling space shooter. Turn your phone sideways and blast everything.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

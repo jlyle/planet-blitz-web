@@ -2,8 +2,6 @@
 
 A side-scrolling space shooter that runs full screen from your phone's Home Screen.
 
-This is a free demo with the first three sectors. The full game is planned for Google Play.
-
 **Play:** https://jlyle.github.io/planet-blitz-web/
 
 ## Put it on an Android Home Screen
