@@ -1,0 +1,19 @@
+{
+  "name": "Planet Tantrum",
+  "short_name": "Planet Tantrum",
+  "description": "A side-scrolling space shooter. Turn your phone sideways and blast everything. Free demo with three sectors.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#052a30",
+  "theme_color": "#052a30",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
